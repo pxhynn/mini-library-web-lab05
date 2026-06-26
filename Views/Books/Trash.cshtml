@@ -1,0 +1,43 @@
+@model IEnumerable<MiniLibrary.Web.ViewModels.BookTrashItemViewModel>
+
+<div class="trash-container">
+    <div style="display:flex; justify-content: space-between; align-items:center; margin-bottom:25px; border-bottom: 2px solid #fca5a5; padding-bottom:10px;">
+        <h2>🗑️ Archival Trash Storage (Soft-Deleted Books)</h2>
+        <a href="/Books" style="text-decoration:none; background:#f4efe6; color:#5c554a; padding:8px 15px; border-radius:6px; font-weight:bold;">➔ Back to Active Catalog</a>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div style="background:#fdfaf4; padding:30px; text-align:center; border-radius:8px; border:1px dashed #eddcc6; color:#8c816f;">
+            Thùng rác hiện đang trống. Không có đầu sách nào bị xóa mềm.
+        </div>
+    }
+    else
+    {
+        <table class="table" style="width:100%; border-collapse:collapse; background:white; border-radius:8px; overflow:hidden;">
+            <thead>
+                <tr style="background:#fee2fee2; text-align:left; border-bottom:2px solid #fca5a5;">
+                    <th style="padding:12px;">Book Code</th>
+                    <th style="padding:12px;">Title</th>
+                    <th style="padding:12px;">Deleted Timestamp</th>
+                    <th style="padding:12px; text-align:center;">Action Management</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr style="border-bottom:1px solid #fee2e2;">
+                        <td style="padding:12px; font-weight:bold; color:#991b1b;">@item.BookCode</td>
+                        <td style="padding:12px;">@item.Title</td>
+                        <td style="padding:12px; color:#64748b;">@item.DeletedAt?.ToString("dd/MM/yyyy HH:mm:ss")</td>
+                        <td style="padding:12px; text-align:center;">
+                            <form asp-action="Restore" asp-route-id="@item.Id" method="post" style="margin:0; display:inline;">
+                                <button type="submit" style="background:#dcfce7; color:#15803d; border:none; padding:6px 14px; border-radius:4px; font-weight:bold; cursor:pointer;">♻️ Restore Book</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

@@ -1,0 +1,63 @@
+@model List<MiniLibrary.Web.ViewModels.BookListItemViewModel>
+
+<div class="stats-page-container">
+    <div class="page-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+        <div>
+            <h2 style="font-size: 2rem; color: #5c554a; margin: 0;">📊 Inventory Analytics & Admin Dashboard</h2>
+            <p style="color: #8c816f; margin: 5px 0 0 0;">High-level dashboard computing active vs soft-deleted database records.</p>
+        </div>
+        <a href="/Books" class="badge badge-success" style="text-decoration: none; padding: 10px 15px; background: #f4efe6; color: #5c554a; border: 1px solid #e6decb; border-radius: 6px;">➔ Back to Catalog</a>
+    </div>
+
+    <div class="stat-grid" style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; margin-bottom: 35px;">
+        <div style="background: white; border: 1px solid #e6decb; border-radius: 12px; padding: 20px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.01);">
+            <div style="font-size: 2rem; font-weight: bold; color: #8c7a6b;">@ViewBag.TotalTitles</div>
+            <div style="font-size: 0.85rem; color: #7c7261; margin-top: 5px; font-weight: bold;">Active Book Titles</div>
+        </div>
+        
+        <div style="background: white; border: 1px solid #e6decb; border-radius: 12px; padding: 20px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.01);">
+            <div style="font-size: 2rem; font-weight: bold; color: #16a34a;">@ViewBag.TotalCopies</div>
+            <div style="font-size: 0.85rem; color: #7c7261; margin-top: 5px; font-weight: bold;">Total Book Copies</div>
+        </div>
+
+        <div style="background: white; border: 1px solid #fee2e2; border-radius: 12px; padding: 20px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.01);">
+            <div style="font-size: 2rem; font-weight: bold; color: #dc2626;">@ViewBag.OutOfStockCount</div>
+            <div style="font-size: 0.85rem; color: #7c7261; margin-top: 5px; font-weight: bold;">Out of Stock Entry</div>
+        </div>
+
+        <div style="background: #fffbeb; border: 1px solid #fef3c7; border-radius: 12px; padding: 20px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.01);">
+            <div style="font-size: 2rem; font-weight: bold; color: #d97706;">@Model.Count(b => b.AvailableCopies <= 6 && b.AvailableCopies > 0)</div>
+            <div style="font-size: 0.85rem; color: #7c7261; margin-top: 5px; font-weight: bold;">Low Stock Items</div>
+        </div>
+
+        <div style="background: #fef2f2; border: 1px solid #fca5a5; border-radius: 12px; padding: 20px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.01);">
+            <div style="font-size: 2rem; font-weight: bold; color: #991b1b;">🗑️ Trash</div>
+            <div style="font-size: 0.85rem; color: #7c7261; margin-top: 5px; font-weight: bold;"><a href="/Books/Trash" style="color:#991b1b; text-decoration:none;">Manage Trash</a></div>
+        </div>
+    </div>
+
+    <h3 style="color: #5c554a; border-bottom: 2px solid #eddcc6; padding-bottom: 8px;">📊 Detailed Relational Breakdown Table</h3>
+    <table class="table" style="width: 100%; border-collapse: collapse; margin-top: 15px;">
+        <thead>
+            <tr style="background-color: #fdfaf4;">
+                <th style="padding: 12px; text-align: left;">Book Title</th>
+                <th style="padding: 12px; text-align: left;">Category Unit</th>
+                <th style="padding: 12px; text-align: right;">Unit Rental Valuation</th>
+                <th style="padding: 12px; text-align: center;">In-Stock Count</th>
+                <th style="padding: 12px; text-align: right;">Calculated Value</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach(var b in Model)
+            {
+                <tr style="border-bottom: 1px solid #f4efe6;">
+                    <td style="padding: 12px;"><strong>@b.Title</strong></td>
+                    <td style="padding: 12px;"><span class="badge" style="background:#f4efe6; color:#7c7261; padding: 4px 8px; border-radius:4px;">@b.CategoryName</span></td>
+                    <td style="padding: 12px; text-align: right;">@b.RentalPrice.ToString("N0") VND</td>
+                    <td style="padding: 12px; text-align: center; font-weight: bold;">@b.AvailableCopies units</td>
+                    <td style="padding: 12px; text-align: right; font-weight: bold; color: #8c7a6b;">@((b.RentalPrice * b.AvailableCopies).ToString("N0")) VND</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

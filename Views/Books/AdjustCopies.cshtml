@@ -1,0 +1,30 @@
+@model MiniLibrary.Web.ViewModels.BookAdjustCopiesViewModel
+
+<div style="max-width: 500px; margin: 40px auto; background: white; padding: 25px; border-radius: 8px; border: 1px solid #e6decb; box-shadow: 0 4px 10px rgba(0,0,0,0.03);">
+    <h3 style="color:#5c554a; border-bottom: 2px solid #eddcc6; padding-bottom:8px; margin-bottom:20px;">⚡ Quick Inventory Stock Adjustment</h3>
+    
+    <p style="color:#64748b;">Đầu sách chỉnh sửa: <strong style="color:#2d3748;">@Model.Title</strong></p>
+    <p style="color:#64748b;">Số lượng bản sao hiện tại kệ sách: <span style="font-weight:bold; color:#c2410c;">@Model.CurrentCopies units</span></p>
+
+    <form asp-action="AdjustCopies" method="post" style="margin-top:20px;">
+        <div asp-validation-summary="ModelOnly" style="color:#dc2626; font-weight:bold; margin-bottom:15px;"></div>
+        
+        <input type="hidden" asp-for="Id" />
+        <input type="hidden" asp-for="RowVersion" />
+
+        <div style="margin-bottom: 20px;">
+            <label asp-for="AdjustmentAmount" style="display:block; margin-bottom:8px; font-weight:bold;">Số lượng tăng/giảm (Nhập số âm để giảm):</label>
+            <input asp-for="AdjustmentAmount" type="number" class="form-control" style="width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:6px;" placeholder="Ví dụ: 5 hoặc -3" />
+            <span asp-validation-for="AdjustmentAmount" style="color:#dc2626; font-size:0.85rem;"></span>
+        </div>
+
+        <div style="display:flex; gap:10px; justify-content:flex-end;">
+            <a href="/Books" style="padding:8px 16px; background:#e2e8f0; color:#475569; border-radius:6px; text-decoration:none;">Cancel</a>
+            <button type="submit" style="padding:8px 16px; background:#0369a1; color:white; border:none; border-radius:6px; font-weight:bold; cursor:pointer;">Apply Adjust</button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

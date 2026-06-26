@@ -1,0 +1,57 @@
+@model MiniLibrary.Web.ViewModels.BookCreateViewModel
+
+<div style="max-width: 600px; margin: 0 auto; background: white; padding: 30px; border-radius: 12px; border: 1px solid #e6decb; box-shadow: 0 4px 6px rgba(0,0,0,0.02);">
+    <h2 style="color: #5c554a; margin-bottom: 20px; border-bottom: 2px solid #eddcc6; padding-bottom: 10px;">📚 Add New Book Entry</h2>
+
+    <form asp-action="Create" method="post">
+        <div asp-validation-summary="ModelOnly" style="color: #dc2626; font-weight: bold; margin-bottom: 15px;"></div>
+
+        <div style="margin-bottom: 15px;">
+            <label asp-for="BookCode" style="display:block; margin-bottom: 5px; font-weight: bold; color: #6b6152;">Book Code (SKU Equivalent)</label>
+            <input asp-for="BookCode" style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px;" placeholder="e.g., MATH-004" />
+            <span asp-validation-for="BookCode" style="color: #dc2626; font-size: 0.85rem;"></span>
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label asp-for="Title" style="display:block; margin-bottom: 5px; font-weight: bold; color: #6b6152;">Book Title</label>
+            <input asp-for="Title" style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px;" />
+            <span asp-validation-for="Title" style="color: #dc2626; font-size: 0.85rem;"></span>
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label asp-for="Author" style="display:block; margin-bottom: 5px; font-weight: bold; color: #6b6152;">Author Name</label>
+            <input asp-for="Author" style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px;" />
+            <span asp-validation-for="Author" style="color: #dc2626; font-size: 0.85rem;"></span>
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label asp-for="CategoryId" style="display:block; margin-bottom: 5px; font-weight: bold; color: #6b6152;">System Classification Category</label>
+            <select asp-for="CategoryId" style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px;">
+                <option value="1">Applied Mathematics</option>
+                <option value="2">Computer Science</option>
+            </select>
+            <span asp-validation-for="CategoryId" style="color: #dc2626; font-size: 0.85rem;"></span>
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label asp-for="RentalPrice" style="display:block; margin-bottom: 5px; font-weight: bold; color: #6b6152;">Rental Price (VND)</label>
+            <input asp-for="RentalPrice" type="number" style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px;" />
+            <span asp-validation-for="RentalPrice" style="color: #dc2626; font-size: 0.85rem;"></span>
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <label asp-for="AvailableCopies" style="display:block; margin-bottom: 5px; font-weight: bold; color: #6b6152;">Initial Available Copies</label>
+            <input asp-for="AvailableCopies" type="number" style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px;" />
+            <span asp-validation-for="AvailableCopies" style="color: #dc2626; font-size: 0.85rem;"></span>
+        </div>
+
+        <div style="display:flex; gap: 10px; justify-content: flex-end;">
+            <a href="/Books" style="padding: 10px 20px; background: #e2e8f0; color: #475569; border-radius: 6px; text-decoration: none;">Cancel</a>
+            <button type="submit" style="padding: 10px 20px; background: #8c7a6b; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer;">Save Record</button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

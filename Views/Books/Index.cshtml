@@ -1,0 +1,70 @@
+@model List<MiniLibrary.Web.ViewModels.BookListItemViewModel>
+
+@{
+    ViewData["Title"] = "Book Catalog Dashboard";
+}
+
+<div class="catalog-dashboard">
+    <div class="page-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+        <div>
+            <h2 class="page-title" style="font-size: 2.2rem; color: #5c554a; margin: 0 0 5px 0;">📚 Book Catalog Dashboard</h2>
+            <p class="page-description" style="color: #8c816f; margin: 0;">
+                Real-time data synchronization across the 4-layer architecture utilizing the <code>AsNoTracking()</code> optimization mechanism.
+            </p>
+        </div>
+        <a href="/Books/Create" style="background-color: #8c7a6b; color: white; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-weight: bold; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">+ Add New Book</a>
+    </div>
+
+    <div class="dashboard-section-title" style="font-size: 1.2rem; font-weight: bold; color: #6b6152; margin-bottom: 15px; border-bottom: 2px solid #eddcc6; padding-bottom: 5px;">
+        📊 System Data Coordination Framework
+    </div>
+    
+    <div class="flow-dashboard-container" style="display: flex; align-items: center; justify-content: space-between; background-color: #fdfaf4; border: 1px dashed #eddcc6; border-radius: 12px; padding: 25px; margin-bottom: 40px; box-shadow: 0 2px 5px rgba(0,0,0,0.01);">
+        <span style="color: #7c7261;"><strong>Data Layer Pipeline:</strong> SQL Server DB ➔ EF Core Context Query Filters (Active Only) ➔ Service Mapper DTO ➔ Razor Vector Engine.</span>
+    </div>
+
+    <table class="table" style="width: 100%; border-collapse: collapse; margin-top: 20px; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+        <thead>
+            <tr style="background-color: #fdfaf4; border-bottom: 2px solid #eddcc6; text-align: left;">
+                <th style="padding: 14px; color: #5c554a;">Book Code</th>
+                <th style="padding: 14px; color: #5c554a;">Title</th>
+                <th style="padding: 14px; color: #5c554a;">Author</th>
+                <th style="padding: 14px; color: #5c554a;">Category</th>
+                <th style="padding: 14px; color: #5c554a;">Rental Price</th>
+                <th style="padding: 14px; color: #5c554a; text-align: center;">Available</th>
+                <th style="padding: 14px; color: #5c554a;">Status</th>
+                <th style="padding: 14px; color: #5c554a; text-align: center;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr style="border-bottom: 1px solid #f4efe6;">
+                    <td style="padding: 14px; font-weight: bold; color: #8c7a6b;">@item.BookCode</td>
+                    <td style="padding: 14px; font-weight: 500; color: #2d3748;">@item.Title</td>
+                    <td style="padding: 14px; color: #64748b;">@item.Author</td>
+                    <td style="padding: 14px; color: #7c7261;"><span style="background: #f4efe6; padding: 4px 10px; border-radius: 4px; font-size: 0.85rem;">@item.CategoryName</span></td>
+                    <td style="padding: 14px; font-weight: bold; color: #c2410c;">@item.RentalPrice.ToString("N0") VND</td>
+                    <td style="padding: 14px; text-align: center; font-weight: bold;">@item.AvailableCopies units</td>
+                    <td style="padding: 14px;">
+                        <span class="badge @item.BadgeClass" style="padding: 5px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: bold; display: inline-block;">
+                            @item.StockStatus
+                        </span>
+                    </td>
+                    <td style="padding: 14px; text-align: center; display: flex; gap: 5px; justify-content: center; align-items: center;">
+                        <a href="/Books/Detail/@item.Id" style="text-decoration: none; padding: 4px 8px; background: #e2e8f0; color: #475569; border-radius: 4px; font-size: 0.85rem;">Detail</a>
+                        <a href="/Books/Edit/@item.Id" style="text-decoration: none; padding: 4px 8px; background: #fef3c7; color: #d97706; border-radius: 4px; font-size: 0.85rem;">Edit</a>
+                        <a href="/Books/AdjustCopies/@item.Id" style="text-decoration: none; padding: 4px 8px; background: #e0f2fe; color: #0369a1; border-radius: 4px; font-size: 0.85rem;">± Stock</a>
+                        <form asp-action="Delete" asp-route-id="@item.Id" method="post" onsubmit="return confirm('Bạn có chắc chắn muốn đưa đầu sách này vào danh sách tạm ngưng phục vụ không?');" style="display:inline; margin:0;">
+                            <button type="submit" style="border: none; background: #fee2e2; color: #dc2626; padding: 4px 8px; border-radius: 4px; font-size: 0.85rem; cursor: pointer;">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <div style="margin-top: 25px; text-align: right;">
+        <a href="/Books/Stats" style="text-decoration: none; color: #8c7a6b; font-weight: bold; border-bottom: 2px solid #8c7a6b; padding-bottom: 2px;">View Analytics Insights Ledger ➔</a>
+    </div>
+</div>

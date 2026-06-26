@@ -1,0 +1,34 @@
+@{
+    ViewData["Title"] = "System Notification";
+    var code = Context.Request.Query["code"].ToString();
+    var statusTitle = "Unexpected System Event";
+    var statusMessage = "An unexpected error occurred while processing your library request. Please try again later.";
+
+    if (code == "404")
+    {
+        statusTitle = "404 - Library Resource Not Found";
+        statusMessage = "The book title, category webpage, or ledger asset item you are trying to access does not exist or has been permanently moved.";
+    }
+    else if (code == "500")
+    {
+        statusTitle = "500 - Internal Engine Fault";
+        statusMessage = "The core databanking engine encountered an unexpected exception state. This event has been tracked via structured serilog pipeline.";
+    }
+}
+
+<div style="max-width: 650px; margin: 60px auto; text-align: center; background: #fdfaf4; border: 1px dashed #eddcc6; padding: 40px; border-radius: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.01);">
+    <div style="font-size: 4rem; margin-bottom: 10px;">⚠️</div>
+    <h2 style="color: #5c554a; font-size: 1.8rem; margin-bottom: 15px;">@statusTitle</h2>
+    <p style="color: #8c816f; line-height: 1.6; margin-bottom: 25px;">@statusMessage</p>
+
+    <div style="background: white; border: 1px solid #e6decb; padding: 15px; border-radius: 8px; font-family: monospace; font-size: 0.9rem; color: #475569; margin-bottom: 30px; text-align: left;">
+        <div style="margin-bottom: 5px;"><strong>Telemetry Correlation Signal:</strong></div>
+        <div style="word-break: break-all;"><strong>Trace ID:</strong> @Context.TraceIdentifier</div>
+        <div><strong>Timestamp:</strong> @DateTime.UtcNow.ToString("yyyy-MM-dd HH:mm:ss") UTC</div>
+    </div>
+
+    <div style="display: flex; gap: 15px; justify-content: center;">
+        <a href="/Books" style="padding: 10px 20px; background: #8c7a6b; color: white; border-radius: 6px; text-decoration: none; font-weight: bold;">➔ Back to Catalog</a>
+        <a href="mailto:library-support@vnu-hcm.edu.vn" style="padding: 10px 20px; background: white; color: #6b6152; border: 1px solid #cbd5e1; border-radius: 6px; text-decoration: none;">Report to System Admin</a>
+    </div>
+</div>

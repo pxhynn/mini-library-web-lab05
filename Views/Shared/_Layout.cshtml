@@ -1,0 +1,45 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mini Library Portal</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <header class="navbar">
+        <div class="container nav-box">
+            <a class="brand" href="/">📚 MiniLibrary System</a>
+            <nav class="nav-links">
+                <a href="/Books">Book Catalog</a>
+                <a href="/Books/Categories">Categories</a>
+                <a href="/Books/Filter">Search</a>
+                <a href="/Borrow/Create">Borrow Book</a>
+                <a href="/Borrow/History">History Ledger</a>
+                <a href="/Books/Trash" style="color: #c2410c; font-weight: bold;">🗑️ Trash</a>
+                <a href="/Books/Stats">Dashboard</a>
+                <a href="/health/ready" target="_blank">Health</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container content">
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert-success" style="background-color: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; padding: 12px; border-radius: 8px; margin-bottom: 20px;">@TempData["SuccessMessage"]</div>
+        }
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert-success" style="background-color: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; padding: 12px; border-radius: 8px; margin-bottom: 20px;">@TempData["Success"]</div>
+        }
+        @RenderBody()
+    </main>
+
+    <footer class="footer">
+        <div class="container text-center">
+            &copy; 2026 - Mini Library Platform
+        </div>
+    </footer>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
